@@ -61,7 +61,18 @@ export const projects = [
     flowLabel: 'How a spoken command is handled',
     flow: ['Spoken command', 'Speech-to-text (SpeechRecognition)', 'Flask route runs the action', 'Spoken reply (pyttsx3)'],
     stack: ['Python', 'Flask', 'SpeechRecognition', 'pyttsx3', 'HTML', 'CSS'],
-    links: [],
+    links: [{ label: 'View project on GitHub', url: 'https://github.com/Shravan-4854/AI_Assistant_Project' }],
+  },
+  {
+    title: 'WhatsApp Message Scheduler',
+    summary:
+      'A Flask web app for scheduling WhatsApp messages to be sent automatically at a chosen date and time through the Twilio WhatsApp API.',
+    detail:
+      'The app validates recipient details and prevents past scheduling times, then calculates the delay before sending the message through Twilio.',
+    flowLabel: 'How a scheduled message is sent',
+    flow: ['Enter recipient and message', 'Choose a future date and time', 'Flask validates the schedule', 'Twilio sends the message'],
+    stack: ['Python', 'Flask', 'Twilio WhatsApp API', 'HTML', 'CSS'],
+    links: [{ label: 'View project on GitHub', url: 'https://github.com/Shravan-4854/Whatsapp-message-scheduler' }],
   },
 ]
 
@@ -78,9 +89,6 @@ export const education = [
 ]
 
 export const certifications = ['Introduction to Generative AI', 'Java Programming', 'Python Programming']
-
-// Logos on the rotating hero cube (names must match src/icons.js).
-export const cubeFaces = ['Java', 'Spring Boot', 'PostgreSQL', 'Python', 'Flask', 'Git']
 
 // Set published: true after you push the repo to GitHub. The "View code" button then appears.
 export const aiProjects = [

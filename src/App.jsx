@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { profile, featured, projects, aiProjects, cubeFaces, skills, education, certifications } from './data.js'
+import { profile, featured, projects, aiProjects, skills, education, certifications } from './data.js'
 import icons from './icons.js'
 
 // A list of steps drawn with arrows between them (used for architecture and project flows).
@@ -77,7 +77,7 @@ export default function App() {
       <a className="skip" href="#main">Skip to content</a>
       <header className="site-header">
         <div className="wrap bar">
-          <a className="brand" href="#top">{profile.name}</a>
+          <a className="brand" href="#top"><span className="brand-mark">SK</span>{profile.name}</a>
           <nav aria-label="Main">
             <ul>
               <li><a href="#projects">Projects</a></li>
@@ -92,35 +92,43 @@ export default function App() {
       <main id="main">
         <section className="hero-band" id="top">
           <div className="wrap hero">
-          <div className="hero-copy">
-          <p className="muted">{profile.location}</p>
-          <h1>{profile.name}</h1>
-          <p className="headline">{profile.headline}</p>
-          <p className="intro">{profile.intro}</p>
-          <p className="actions">
-            <a className="btn" href="#projects">View Projects</a>
-            <a className="btn secondary" href={profile.resume} download>Download Resume</a>
-            <a href={`mailto:${profile.email}`}>{profile.email}</a>
-          </p>
-          </div>
-          <div className="cube-wrap" aria-hidden="true">
-            <div className="cube">
-              {cubeFaces.map((name, i) => (
-                <div className={`face f${i + 1}`} key={name}>
-                  <Icon name={name} />
-                  <span>{name}</span>
-                </div>
-              ))}
+            <div className="hero-copy">
+              <p className="eyebrow"><span className="status-dot" /> Open to entry-level opportunities</p>
+              <p className="muted location">{profile.location}</p>
+              <h1>{profile.name}</h1>
+              <p className="headline">{profile.headline}</p>
+              <p className="intro">{profile.intro}</p>
+              <div className="actions hero-actions">
+                <a className="btn" href="#projects">Explore my work <span aria-hidden="true">→</span></a>
+                <a className="btn secondary" href={profile.resume} download>Download resume</a>
+              </div>
+              <div className="social-links" aria-label="Social profiles">
+                <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+                <a href={`mailto:${profile.email}`}>Email <span aria-hidden="true">↗</span></a>
+              </div>
             </div>
-          </div>
+            <aside className="hero-panel" aria-label="Professional focus">
+              <p className="panel-kicker">What I do</p>
+              <h2>Building dependable backend experiences.</h2>
+              <p>From API design to data storage, I enjoy turning practical problems into clear, maintainable software.</p>
+              <div className="focus-list">
+                <div><span className="focus-number">01</span><span>Java &amp; Spring Boot</span></div>
+                <div><span className="focus-number">02</span><span>REST APIs &amp; security</span></div>
+                <div><span className="focus-number">03</span><span>PostgreSQL &amp; data</span></div>
+              </div>
+            </aside>
           </div>
         </section>
 
         <section className="wrap section" id="projects" aria-labelledby="projects-title">
-          <h2 id="projects-title">Projects</h2>
+          <div className="section-heading">
+            <div><p className="section-kicker">Selected work</p><h2 id="projects-title">Projects</h2></div>
+            <p className="section-note">A selection of backend, AI, and automation projects.</p>
+          </div>
 
           <article className="card featured reveal">
-            <p className="label">Featured project</p>
+            <p className="label"><span className="featured-dot" /> Featured project</p>
             <h3>{featured.title}</h3>
             <p>{featured.summary}</p>
             <ul className="supports" aria-label="What it supports">
@@ -170,7 +178,10 @@ export default function App() {
         </section>
 
         <section className="wrap section" id="skills" aria-labelledby="skills-title">
-          <h2 id="skills-title">Skills</h2>
+          <div className="section-heading">
+            <div><p className="section-kicker">My toolkit</p><h2 id="skills-title">Skills</h2></div>
+            <p className="section-note">Tools and fundamentals I use to build reliable software.</p>
+          </div>
           <div className="skill-groups">
             {skills.map((g) => (
               <div className="reveal" key={g.group}>
@@ -182,7 +193,9 @@ export default function App() {
         </section>
 
         <section className="wrap section" id="education" aria-labelledby="education-title">
-          <h2 id="education-title">Education and certifications</h2>
+          <div className="section-heading">
+            <div><p className="section-kicker">Background</p><h2 id="education-title">Education &amp; certifications</h2></div>
+          </div>
           <div className="two reveal">
             <div>
               <h3>Education</h3>
@@ -206,18 +219,26 @@ export default function App() {
         </section>
 
         <section className="wrap section" id="contact" aria-labelledby="contact-title">
-          <h2 id="contact-title">Contact</h2>
-          <p>I'm looking for entry-level Software Developer, Java Developer, and Backend Developer roles.</p>
+          <div className="contact-card reveal">
+            <div>
+              <p className="section-kicker">Have a role or project in mind?</p>
+              <h2 id="contact-title">Let’s connect.</h2>
+              <p>I'm looking for entry-level Software Developer, Java Developer, and Backend Developer roles.</p>
+            </div>
           <ul className="plain contact-list reveal">
-            <li>Email: <a href={`mailto:${profile.email}`}>{profile.email}</a></li>
-            <li>GitHub: <a href={profile.github} target="_blank" rel="noopener noreferrer">{profile.github}</a></li>
-            <li>LinkedIn: <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">{profile.linkedin}</a></li>
+            <li><span>Email</span><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+            <li><span>GitHub</span><a href={profile.github} target="_blank" rel="noopener noreferrer">View GitHub profile <span aria-hidden="true">↗</span></a></li>
+            <li><span>LinkedIn</span><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span aria-hidden="true">↗</span></a></li>
           </ul>
+          </div>
         </section>
       </main>
 
       <footer className="site-footer">
-        <div className="wrap">{profile.name}, {profile.location}</div>
+        <div className="wrap footer-content">
+          <span>{profile.name}</span><span>{profile.location}</span>
+          <a href="#top">Back to top ↑</a>
+        </div>
       </footer>
     </>
   )
