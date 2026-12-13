@@ -51,6 +51,8 @@ function Links({ links }) {
 }
 
 export default function App() {
+  const resumeUrl = `${import.meta.env.BASE_URL}${profile.resume}`
+
   // Fade sections in as they scroll into view (CSS ignores this when reduced motion is on).
   useEffect(() => {
     const els = document.querySelectorAll('.reveal')
@@ -81,6 +83,7 @@ export default function App() {
           <nav aria-label="Main">
             <ul>
               <li><a href="#projects">Projects</a></li>
+              <li><a href="#resume">Resume</a></li>
               <li><a href="#skills">Skills</a></li>
               <li><a href="#education">Education</a></li>
               <li><a href="#contact">Contact</a></li>
@@ -100,7 +103,7 @@ export default function App() {
               <p className="intro">{profile.intro}</p>
               <div className="actions hero-actions">
                 <a className="btn" href="#projects">Explore my work <span aria-hidden="true">→</span></a>
-                <a className="btn secondary" href={profile.resume} download>Download resume</a>
+                <a className="btn secondary" href="#resume">View resume</a>
               </div>
               <div className="social-links" aria-label="Social profiles">
                 <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
@@ -119,6 +122,28 @@ export default function App() {
               </div>
             </aside>
           </div>
+        </section>
+
+        <section className="wrap section" id="resume" aria-labelledby="resume-title">
+          <div className="section-heading">
+            <div><p className="section-kicker">Experience at a glance</p><h2 id="resume-title">Resume</h2></div>
+            <p className="section-note">Preview the one-page resume here or open and save the PDF.</p>
+          </div>
+          <article className="resume-card reveal">
+            <div className="resume-info">
+              <p className="label"><span className="featured-dot" /> PDF · One page</p>
+              <h3>Shravan Kalel</h3>
+              <p className="resume-role">Java &amp; Backend Developer</p>
+              <p className="muted">Education, backend projects, technical skills, and contact information in one concise document.</p>
+              <div className="actions resume-actions">
+                <a className="btn" href={resumeUrl} target="_blank" rel="noopener noreferrer">Open full preview <span aria-hidden="true">↗</span></a>
+                <a className="btn secondary" href={resumeUrl} download>Download PDF <span aria-hidden="true">↓</span></a>
+              </div>
+            </div>
+            <div className="resume-preview">
+              <iframe title="Resume preview for Shravan Kalel" src={resumeUrl} loading="lazy" />
+            </div>
+          </article>
         </section>
 
         <section className="wrap section" id="projects" aria-labelledby="projects-title">
