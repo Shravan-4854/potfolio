@@ -112,6 +112,14 @@ export default function App() {
               </div>
             </div>
             <aside className="hero-panel" aria-label="Professional focus">
+              <div className="tech-visual" aria-hidden="true">
+                <div className="tech-orbit-ring" />
+                <div className="tech-orbit-core"><span>AI</span><small>× API</small></div>
+                {['Java', 'Spring Boot', 'Python', 'PostgreSQL'].map((name, i) => (
+                  <div className={`orbit-node orbit-node-${i + 1}`} key={name}><Icon name={name} /></div>
+                ))}
+              </div>
+              <p className="orbit-caption" aria-hidden="true">Ideas into intelligent software</p>
               <p className="panel-kicker">What I do</p>
               <h2>Building dependable backend experiences.</h2>
               <p>From API design to data storage, I enjoy turning practical problems into clear, maintainable software.</p>
